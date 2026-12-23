@@ -1,11 +1,872 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>루터스</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF7F0">
+<meta name="description" content="초등 독서·비문학 논술·한국사·그림책 예술 가치교육 루터스(Rootus). 교육 철학과 커리큘럼·시간표를 확인하고 우리 아이 맞춤 반을 추천받아 보세요.">
+<title>루터스(Rootus) 독서가치교육</title>
+
+<script>
+/* =====================================================================
+   ✏️ 설정 영역 — 색상·수업·FAQ는 여기만 고치면 페이지 전체에 반영돼요.
+   ===================================================================== */
+const ROOTUS = {
+  colors: {               // 로고 색에서 뽑은 부드러운 갈색 팔레트
+    primary: '#8A6A42',   // 주 색상: 밀크 브라운 (버튼·제목, 흰 글자와 대비 확보)
+    logo:    '#BC9453',   // 로고 갈색: 포인트 버튼·장식
+    sprout:  '#9CD090',   // 로고 새싹 연두: 작은 강조
+    sand:    '#F2E8D8',   // 베이지: 상단 배너·옅은 배경
+    ivory:   '#FBF7F0'    // 아이보리: 기본 배경
+  },
+  // 외부 채널 주소 — 비워 두면 해당 버튼이 자동으로 숨겨져요.
+  kakaoUrl: 'https://open.kakao.com/o/se87Imoi',   // 카카오톡 오픈채팅 상담
+  blogUrl:  'https://blog.naver.com/r00tus',        // 네이버 블로그
+  instaUrl: 'https://www.instagram.com/rootus_',    // 인스타그램
+  phone: '010-3327-2930',                            // 전화 문의 (비우면 숨김)
+  gradeNotice: '모든 학년은 2027년 ‘예비’ 학년 기준이에요. 표기 학년은 기준 연령이고, 아이의 현재 속도에 따라 혼합 연령으로 운영해요.',
+  termNotice: ['1월 첫째 주 개강', '모든 수업 실시간 Zoom · 주 1회', '설 연휴 주간(2/8~2/12) 전체 휴강'],
+
+  grades: [
+    { id: 'g12', label: '예비초1~2' },
+    { id: 'g34', label: '예비초3~4' },
+    { id: 'g56', label: '예비초5~6' }
+  ],
+  areas: [
+    { id: 'nonfic',  label: '비문학 읽기·쓰기',       classes: ['nonficAm', 'nonfic'] },
+    { id: 'history', label: '한국사·역사 사고력',     classes: ['historyAm', 'history'] },
+    { id: 'classic', label: '고전 낭독·깊은 독서',    classes: ['classic'] },
+    { id: 'picture', label: '그림책 예술·감정 표현',  classes: ['picture'] }
+  ],
+  times: [
+    { id: 'morning', label: '방학 오전 특강', sub: '월~목 오전 10:30' },
+    { id: 'evening', label: '저녁 정규반',    sub: '화·수·목 저녁 8시' },
+    { id: 'oneone',  label: '1:1 개별 시간 조율', sub: '월~목 13:00~17:00 중' }
+  ],
+
+  /* 수업 목록 — 시간표·수강료는 여기만 고치면 카드, 시간표, 팝업, 추천, 상담 문구에 모두 반영돼요.
+     tabs: 커리큘럼 필터 탭(g12, g34, g56, oneone)   time: morning | evening | oneone
+     slots: 주간 시간표 칸(d: 월·화·수·목, r: am 10:30 / mid 13:00~17:00 / pm 20:00)
+     detail: [자세히 보기] 팝업 — forWho, method, materials, count(회차·시간), fee(수강료). 정해지지 않은 값은 '상담 시 안내' */
+  classes: [
+    { id: 'nonficAm', title: '비문학 읽기의 힘', type: '겨울방학 오전 특강',
+      target: '초3~4', tabs: ['g34'], time: 'morning', slots: [{ d: '월', r: 'am' }],
+      schedule: '월 오전 10:30~11:40',
+      desc: '시사·비문학 글을 정확히 읽고, 글 속 단서와 근거를 찾아내는 독해력을 길러요.',
+      facts: ['7회', '회당 70분', '140,000원'],
+      reason: '비문학 글의 핵심과 근거를 정확히 찾아 읽는 힘을 집중해서 기르는 오전 특강이에요.',
+      detail: {
+        forWho: ['문제는 풀지만 글의 핵심과 근거를 정확히 찾는 데 약한 아이',
+                 '뉴스·시사 이야기에 관심이 생기기 시작한 아이',
+                 '고학년이 되기 전에 비문학 독해의 기초를 단단히 다지고 싶은 아이'],
+        method: ['실시간 Zoom 수업(주 1회)으로 시사·비문학 글을 함께 읽고 단서와 근거를 찾아요.',
+                 '배경지식은 통계와 사례로 이야기처럼 풀어 전해요.',
+                 '패들렛 ‘생각핑퐁’에 생각을 정리해 올리면 선생님이 개별 피드백을 드려요.'],
+        materials: '자체 제작 워크북 (수령 방법은 상담 시 안내)', count: '7회 · 회당 70분', fee: '140,000원 (7회)' } },
+
+    { id: 'historyAm', title: '생각을 넓히는 역사 논술', type: '겨울방학 오전 특강',
+      target: '초4~5', tabs: ['g34','g56'], time: 'morning', slots: [{ d: '화', r: 'am' }],
+      schedule: '화 오전 10:30~12:00',
+      desc: '방학 동안 7회에 걸쳐 역사 속 사건의 원인과 결과를 따라가며, 내 생각을 글로 풀어 써요.',
+      facts: ['7회', '회당 90분'],
+      reason: '겨울방학 오전에 7회로 역사 사고력과 논술을 집중해서 키우는 특강이에요.',
+      detail: {
+        forWho: ['역사를 외우는 과목이 아니라 ‘왜 그랬을까’를 묻는 이야기로 만나고 싶은 아이',
+                 '저녁 시간보다 방학 오전에 집중해서 배우고 싶은 아이',
+                 '생각을 글로 정리하는 데 어려움을 느끼는 아이'],
+        method: ['실시간 Zoom 수업(주 1회)으로 사건의 원인과 결과를 함께 따라가요.',
+                 '수업 뒤 패들렛 ‘생각핑퐁’에 초고를 올리면 선생님이 개별 피드백을 드리고, 다음 주에 퇴고까지 이어가요.'],
+        materials: '상담 시 안내', count: '7회 · 회당 90분', fee: '상담 시 안내' } },
+
+    { id: 'classic', title: '고전낭독', type: '겨울방학 오전 특강',
+      target: '초4~6', tabs: ['g34','g56'], time: 'morning', slots: [{ d: '수', r: 'am' }],
+      schedule: '수 오전 10:30~11:40',
+      desc: '여러 고전 작품을 소리 내어 읽으며 문장의 결을 느끼고, 인물의 선택을 두고 깊이 있게 토론해요.',
+      facts: ['7회', '회당 70분', '140,000원'],
+      reason: '고전을 소리 내어 읽고 토론하며 긴 글을 끝까지 깊이 읽는 힘을 길러 주는 특강이에요.',
+      detail: {
+        forWho: ['긴 책을 끝까지 읽는 힘을 기르고 싶은 아이',
+                 '소리 내어 읽으며 문장의 맛과 리듬을 느껴 보고 싶은 아이',
+                 '인물의 선택을 두고 친구들과 깊이 토론해 보고 싶은 아이'],
+        method: ['실시간 Zoom 수업(주 1회)에서 고전 작품을 함께 소리 내어 읽어요.',
+                 '인물의 선택과 가치를 두고 질문하고 토론해요.',
+                 '토론한 생각을 패들렛 ‘생각핑퐁’에 글로 정리하고 피드백을 받아요.'],
+        materials: '고전 작품 (작품 목록은 상담 시 안내)', count: '7회 · 회당 70분', fee: '140,000원 (7회)' } },
+
+    { id: 'picture', title: '그림책 예술수업', type: '겨울방학 오전 특강',
+      target: '초1~2', tabs: ['g12'], time: 'morning', slots: [{ d: '목', r: 'am' }],
+      schedule: '목 오전 10:30~11:20',
+      desc: '그림책을 함께 읽고 느낀 마음을 그림과 말, 짧은 글로 표현하며 감성과 가치를 키워요.',
+      facts: ['7회', '회당 50분', '110,000원'],
+      reason: '그림책 속 마음을 읽고 예술 활동과 짧은 글로 표현하며 공감과 가치를 배우는, 초1~2를 위한 수업이에요.',
+      detail: {
+        forWho: ['책을 좋아하기 시작했지만 긴 글은 아직 부담스러운 아이',
+                 '마음을 말이나 글로 표현하는 게 아직 서툰 아이',
+                 '그리고 만들며 즐겁게 생각을 키우고 싶은 아이'],
+        method: ['실시간 Zoom 수업(주 1회)에서 그림책을 함께 읽고 인물의 마음과 이야기의 가치를 나눠요.',
+                 '느낀 마음을 그림 등 예술 활동으로 자유롭게 표현해요.',
+                 '표현한 생각을 짧은 말과 글로 정리해 봐요.'],
+        materials: '그림책·준비물 (상담 시 안내)', count: '7회 · 회당 50분', fee: '110,000원 (7회)' } },
+
+    { id: 'history', title: '생각을 넓히는 역사 논술', type: '정규 수업',
+      target: '초4~5', tabs: ['g34','g56'], time: 'evening', slots: [{ d: '화', r: 'pm' }, { d: '목', r: 'pm' }],
+      schedule: '화·목 저녁 20:00~21:30 (택 1, 교차 수강 가능)', badge: '교차 수강 가능',
+      desc: '『한국사 편지 생각책 1』로 사건의 원인과 결과를 따라가며, 역사를 내 생각으로 풀어 쓰는 힘을 길러요.',
+      facts: ['13회', '회당 90분', '260,000원'],
+      reason: '역사 속 인물과 사건의 ‘왜’를 묻고 글로 정리하며 역사 사고력을 키우는 정규 수업이에요.',
+      detail: {
+        forWho: ['역사를 외우는 과목이 아니라 ‘왜 그랬을까’를 묻는 이야기로 만나고 싶은 아이',
+                 '책은 좋아하지만 생각을 글로 정리하는 데 어려움을 느끼는 아이',
+                 '화·목 중 일정이 바뀌어도 꾸준히 수업을 이어가고 싶은 아이'],
+        method: ['실시간 Zoom 수업(주 1회)으로 사건의 원인과 결과를 함께 따라가요.',
+                 '수업 뒤 패들렛 ‘생각핑퐁’에 초고를 올리면 선생님이 개별 피드백을 드리고, 다음 주에 퇴고까지 이어가요.',
+                 '화·목 반 교차 수강이 가능해 사정이 생긴 주에도 수업을 놓치지 않아요.'],
+        materials: '『한국사 편지 생각책 1』', count: '13회 · 회당 90분', fee: '260,000원 (13회)' } },
+
+    { id: 'nonfic', title: '비문학 쓰기의 힘', type: '정규 수업',
+      target: '초5~6', tabs: ['g56'], time: 'evening', slots: [{ d: '수', r: 'pm' }],
+      schedule: '수 저녁 20:00~21:10',
+      desc: '시사·비문학 글을 읽고 근거를 갖춘 논리적인 글쓰기까지 이어가는 고학년 쓰기 수업이에요.',
+      facts: ['7회', '회당 70분', '140,000원'],
+      reason: '시사·비문학 글에서 근거를 찾아 논리적으로 써 보는 훈련에 집중하는 정규 수업이에요.',
+      detail: {
+        forWho: ['읽기는 되는데 내 생각을 논리적인 글로 쓰는 게 어려운 아이',
+                 '시사 이야기에 관심이 많고 자기 주장을 근거로 말하고 싶은 아이',
+                 '서술형·논술형 평가를 미리 준비하고 싶은 고학년'],
+        method: ['실시간 Zoom 수업(주 1회)에서 시사·비문학 글을 읽고 근거를 정리해요.',
+                 '배경지식은 통계와 사례로 이야기처럼 풀어 전해요.',
+                 '패들렛 ‘생각핑퐁’ 개별 피드백으로 초고부터 퇴고까지 논리 글쓰기를 완성해요.'],
+        materials: '자체 제작 워크북 (수령 방법은 상담 시 안내)', count: '7회 · 회당 70분', fee: '140,000원 (7회)' } },
+
+    { id: 'oneone', title: '1:1 맞춤 수업 (PRIVATE CLASS)', type: '개별 수업',
+      target: '초1~6', tabs: ['oneone'], time: 'oneone', slots: [{ d: 'all', r: 'mid' }],
+      schedule: '월~목 13:00~17:00 중 개별 조율',
+      desc: '아이의 성향과 속도에 맞춰 독서·논술·역사 수업을 1:1로 설계해요.',
+      facts: ['4회', '회당 60분', '130,000원'],
+      reason: '아이 성향과 속도에 맞춰 요일·시간과 수업 내용을 따로 설계할 수 있어요.',
+      detail: {
+        forWho: ['그룹 수업 시간에 맞추기 어려운 아이',
+                 '자기 속도에 맞춰 깊이 있게 배우고 싶은 아이',
+                 '독서·논술·역사 중 한 영역을 집중해서 보완하고 싶은 아이'],
+        method: ['상담으로 아이의 성향과 수준을 먼저 살펴요.',
+                 '월~목 13:00~17:00 사이에서 요일·시간을 정하고, 실시간 Zoom으로 1:1 수업해요.',
+                 '글쓰기는 패들렛 ‘생각핑퐁’ 개별 피드백으로 이어가요.'],
+        materials: '아이 수준에 맞춰 선정 (상담 시 안내)', count: '4회 · 회당 60분', fee: '130,000원 (4회)' } }
+  ],
+
+  // 자주 묻는 질문 — 실제 운영 방식에 맞게 답변을 꼭 확인·수정해 주세요.
+  faq: [
+    { q: '예비 학년은 어떤 기준인가요?',
+      a: '2027년 3월에 올라갈 새 학년을 기준으로 해요. 예를 들어 지금 초2라면 ‘초3’ 수업을 보시면 됩니다. 표기 학년은 기준 연령이고, 아이의 현재 속도에 따라 혼합 연령으로 운영하니 상담으로 함께 맞춰 드릴게요.' },
+    { q: '줌 수업과 패들렛 과제는 어떻게 진행되나요?',
+      a: '모든 수업은 주 1회 실시간 화상 수업(Zoom)으로 진행해 집에서도 선생님과 친구들의 얼굴을 보며 이야기 나눠요. 수업 뒤에는 패들렛 ‘생각핑퐁’에 초고를 올리면 선생님이 개별 피드백을 남기고, 다음 주에 퇴고까지 이어서 완성해요.' },
+    { q: '설 연휴 휴강과 교차 수강은 어떻게 되나요?',
+      a: '설날 연휴 주간(2월 8일~12일)은 모든 수업이 쉬어요. 오전 특강은 총 7회로 진행돼요. 정규 ‘생각을 넓히는 역사 논술’은 화·목 반 사이 교차 수강이 가능해서, 사정이 생긴 주에는 다른 요일에 들으실 수 있어요.' },
+    { q: '자체 제작 워크북은 어떻게 받나요?',
+      a: '수강 등록이 확정되면 개강 전에 워크북을 받으실 수 있도록 안내해 드려요. 받는 방법과 일정은 상담 때 자세히 알려 드릴게요.' }
+  ]
+};
+
+/* 색상 적용 (수정하지 않아도 돼요) */
+(() => {
+  const r = document.documentElement.style, c = ROOTUS.colors;
+  r.setProperty('--main', c.primary);
+  r.setProperty('--point', c.logo);
+  r.setProperty('--sprout', c.sprout);
+  r.setProperty('--sand', c.sand);
+  r.setProperty('--ivory', c.ivory);
+})();
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--main:#8A6A42;--point:#BC9453;--sprout:#9CD090;--sand:#F2E8D8;--ivory:#FBF7F0;--dark:#3F2D1C;
+  --bg:var(--ivory);--card:#fff;--ink:#3F2D1C;--soft:#6f5c48;--line:#E8DCC8;--tint:#F4ECDF;
+  --band:var(--sand);--brand:var(--main);--err:#c0392b}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.25;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(26px,5vw,36px);color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.lead{color:var(--soft);margin:10px 0 28px}
+button,select,textarea,input{font:inherit}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-point{background:var(--point);color:var(--dark)}.btn-main{background:var(--main);color:#fff}
+.btn-line{background:transparent;color:var(--brand);border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--point);outline-offset:2px}
+.err{color:var(--err);font-size:15px;font-weight:600;margin:6px 0 0;display:none}.err.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  안녕하세요 루터스 손수지입니다
+
+<!-- 1. 상단 고정 메뉴바 -->
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-block:6px}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{height:40px;width:auto;display:block}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--brand);text-decoration:none;font-size:15px;font-weight:600;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--tint)}
+@media(max-width:720px){.sns{margin-left:auto}nav{order:2;margin-left:0;width:100%;margin-inline:-8px}html{scroll-padding-top:128px}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSI1OS41IDQ4LjUgNDYzLjkgMTc4LjkiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwLTAiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMCAwLjA2MjUgTCAzMTYgMC4wNjI1IEwgMzE2IDI1NS41OTc2NTYgTCAwIDI1NS41OTc2NTYgWiBNIDAgMC4wNjI1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAwIDAuMDYyNSBMIDU2Ny42Nzk2ODggMC4wNjI1IEwgNTY3LjY3OTY4OCAyNTUuNTk3NjU2IEwgMCAyNTUuNTk3NjU2IFogTSAwIDAuMDYyNSAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTIiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMTUyIDAuMDYyNSBMIDUwMSAwLjA2MjUgTCA1MDEgMjU1LjU5NzY1NiBMIDE1MiAyNTUuNTk3NjU2IFogTSAxNTIgMC4wNjI1ICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMyI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAwIDAuMDYyNSBMIDM2NiAwLjA2MjUgTCAzNjYgMjU1LjU5NzY1NiBMIDAgMjU1LjU5NzY1NiBaIE0gMCAwLjA2MjUgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC00Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDgxIDAuMDYyNSBMIDQ1MSAwLjA2MjUgTCA0NTEgMjU1LjU5NzY1NiBMIDgxIDI1NS41OTc2NTYgWiBNIDgxIDAuMDYyNSAiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0wKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlPSJyZ2IoNzMuNzI1ODkxJSwgNTguMDM5ODU2JSwgMzIuNTQ4NTIzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMC4wMDA5MTc3NyAtMC4wMDE5NTQxMiBDIDEuNjc4NjQ1IDI3LjIzNjY3MiAyLjM4NjQ5NyA0NC4yMTczMDYgMS43MDIxMSA3NC43OTE4MzMgQyAxLjI5OTI5OSA5Mi44NDQwMjIgLTAuODM5OTAxIDEwOS4xNzkzNzYgNi44MDk1OTcgMTE4LjAyNTU3NSBDIDE1LjM5Mzc3MiAxMjcuOTU4OTcyIDMyLjEwMDY1MSAxMjUuMTY2NjcgNDcuMDYzMzE5IDExNy42ODUzMzYgQyA1NC40NjY0MzggMTEzLjk4MTgyMiA2MC41MzIwNjcgMTA1LjYxNjY1IDU5LjU3MzkyNSA5NS41NTgxMDggQyA1Ni44NTIwMTcgNjYuOTYyNDM5IDM5LjYzMjgyNSA2OC41MTg5MzIgOC41MTA3ODkgNjQuOTE3MDk3ICIgdHJhbnNmb3JtPSJtYXRyaXgoMC45OTg4NCwgMCwgMCwgLTAuOTk4ODQsIDcxLjkyODc3MSwgMjA0LjY4NTU0OCkiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC0xKSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlPSJyZ2IoNzMuNzI1ODkxJSwgNTguMDM5ODU2JSwgMzIuNTQ4NTIzJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gLTAuMDAxMzQzNzkgLTAuMDAwMzQ1MDgzIEMgMy4wNjA4MDIgLTMuNzE1NTkyIDcuOTg4MzkyIC05LjM3ODQxIDE0LjYzNjcyOSAtMTUuNjI3ODQ3IEMgNDUuMjAzNDM0IC00NC4zMzY5MjkgODYuMDA4NTc4IC02MC44NDQzNTcgMTQ5LjEwNTIwMyAtNjcuNzExNjk4IEMgMjE4LjA3MTkxOCAtNzUuMjE2NDk3IDI2OC4yODI1MDMgLTc0LjIyNzA2OCA0MjYuMjc4MjY3IC01NC4zMzI4OTggIiB0cmFuc2Zvcm09Im1hdHJpeCgwLjk5ODg0LCAwLCAwLCAtMC45OTg4NCwgODQuMjk0MzExLCAxNDIuNTM4NzE4KSIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBzdHJva2U9InJnYig2MS4xNzcwNjMlLCA4MS41Njg5MDklLCA1Ni40NzEyNTIlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAwLjAwMDc0MzQ3MiAwLjAwMDYzMDkzIEMgLTEuMzc5NzY0IC01LjgwMjk3NiAtMi42NDI5NDggLTExLjc4NjQ3OSAtMy43NTc1MjIgLTE3Ljk0NTk2NyBDIC04LjM2ODMzOSAtNDMuNDE2OTE4IC05LjYzNTQzNCAtNjcuMjE0MDUyIC04Ljk2Mjc3OSAtODguNzExNjQ0ICIgdHJhbnNmb3JtPSJtYXRyaXgoMC45OTg4NCwgMCwgMCwgLTAuOTk4ODQsIDMzMS4yMDIzODIsIDgzLjczNTAwNSkiLz4KPC9nPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYig2MS4xNzcwNjMlLCA4MS41Njg5MDklLCA1Ni40NzEyNTIlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDMxMy41MzkwNjIgNzMuNjY3OTY5IEMgMzA0LjExMzI4MSA2OC45ODQzNzUgMjkzLjQ0OTIxOSA3MC42NzU3ODEgMjg1LjA3ODEyNSA3Ni44NDc2NTYgQyAyOTQuNTU0Njg4IDYzLjcxMDkzOCAzMTQuMTA5Mzc1IDY1LjgzNTkzOCAzMjIuMjI2NTYyIDc5LjI2OTUzMSBDIDMxOS40ODA0NjkgNzcuMDExNzE5IDMxNi41NzAzMTIgNzUuMTQ4NDM4IDMxMy41MzkwNjIgNzMuNjY3OTY5IE0gMzI5LjQxMDE1NiA3My41MDM5MDYgQyAzMjcuNDUzMTI1IDY3Ljg5NDUzMSAzMjQuMDc0MjE5IDYzLjc1MzkwNiAzMTguNzgxMjUgNjAuNDY0ODQ0IEMgMzE0LjUzOTA2MiA1Ny44MjgxMjUgMzAxLjYxNzE4OCA0OS44MDA3ODEgMjg1Ljk0OTIxOSA1OS4xNTIzNDQgQyAyNzQuODU5Mzc1IDY1Ljc2OTUzMSAyNjMuMTMyODEyIDgxLjIzNDM3NSAyNjQuNjgzNTk0IDg3LjE5OTIxOSBDIDI2NC45ODgyODEgODguMzYzMjgxIDI2NS42OTUzMTIgODguOTUzMTI1IDI2Ni4yMzQzNzUgODkuMjQyMTg4IEMgMjY3Ljg3NSA5MC4xMjEwOTQgMjY5Ljg1OTM3NSA4OS40Mzc1IDI3My40NjA5MzggODguMTk1MzEyIEMgMjc2LjgwNDY4OCA4Ny4wMzkwNjIgMjgxLjg1NTQ2OSA4NS4yOTI5NjkgMjg4Ljc1NzgxMiA4NC4xMjg5MDYgQyAzMDQuMDUwNzgxIDgxLjU0Njg3NSAzMTIuNDc2NTYyIDgwLjEyMTA5NCAzMjAuMTQ0NTMxIDg2LjQ1MzEyNSBDIDMyMC42NDA2MjUgODYuODU5Mzc1IDMyMS4xNDQ1MzEgODcuMzA4NTk0IDMyMS42NDg0MzggODcuNzUzOTA2IEMgMzIzLjY2NDA2MiA4OS41NDY4NzUgMzI1LjU3NDIxOSA5MS4yNDYwOTQgMzI3LjU3MDMxMiA5MS4yNDYwOTQgQyAzMjcuNjY3OTY5IDkxLjI0NjA5NCAzMjcuNzYxNzE5IDkxLjI0MjE4OCAzMjcuODU1NDY5IDkxLjIzNDM3NSBDIDMyOC43NzczNDQgOTEuMTYwMTU2IDMyOS41ODU5MzggOTAuNzIyNjU2IDMzMC4xODc1IDg5Ljk3NjU2MiBDIDMzMi44MDg1OTQgODYuNzM4MjgxIDMzMC43OTI5NjkgNzcuNDgwNDY5IDMyOS40MTAxNTYgNzMuNTAzOTA2ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYig2MS4xNzcwNjMlLCA4MS41Njg5MDklLCA1Ni40NzEyNTIlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDM2OC4zMDg1OTQgNzguNjUyMzQ0IEMgMzU4LjkxNzk2OSA3My44OTg0MzggMzQ4LjI0MjE4OCA3NS41MTE3MTkgMzM5LjgyNDIxOSA4MS42MTcxODggQyAzNDkuNDAyMzQ0IDY4LjU1MDc4MSAzNjguOTQxNDA2IDcwLjgyODEyNSAzNzYuOTU3MDMxIDg0LjMyMDMxMiBDIDM3NC4yMjY1NjIgODIuMDQyOTY5IDM3MS4zMjgxMjUgODAuMTU2MjUgMzY4LjMwODU5NCA3OC42NTIzNDQgTSAzNzQuODY3MTg4IDY3LjI1MzkwNiBDIDM1OS43MTA5MzggNTYgMzQ2LjIzODI4MSA2Mi4xOTE0MDYgMzQxLjgxMjUgNjQuMjI2NTYyIEMgMzM2LjI0NjA5NCA2Ni43ODUxNTYgMzMyLjU3ODEyNSA3MC40NTMxMjUgMzMwLjI1NzgxMiA3NS43NzM0MzggQyAzMjguNjI1IDc5LjUxOTUzMSAzMjYuMDQyOTY5IDg4LjM5MDYyNSAzMjguNDc2NTYyIDkxLjkxMDE1NiBDIDMyOS4wMzEyNSA5Mi43MTQ4NDQgMzI5LjgxMjUgOTMuMjI2NTYyIDMzMC43MzQzNzUgOTMuMzkwNjI1IEMgMzMyLjgxMjUgOTMuNzYxNzE5IDMzNC44OTQ1MzEgOTIuMjkyOTY5IDMzNy4xMDkzNzUgOTAuNzM4MjgxIEMgMzM3LjYzNjcxOSA5MC4zNjcxODggMzM4LjE2Nzk2OSA4OS45OTIxODggMzM4LjY4NzUgODkuNjU2MjUgQyAzNDYuNzQ2MDk0IDg0LjQ1NzAzMSAzNTUuMTQ4NDM4IDg2Ljk4NDM3NSAzNzAuMzk4NDM4IDkxLjU3MDMxMiBDIDM3Ny4yODkwNjIgOTMuNjQwNjI1IDM4Mi4yODEyNSA5Ni4wMzkwNjIgMzg1LjU4MjAzMSA5Ny42MjUgQyAzODguMzk0NTMxIDk4Ljk3NjU2MiAzOTAuMTQwNjI1IDk5LjgxMjUgMzkxLjU3ODEyNSA5OS44MTI1IEMgMzkyLjAyMzQzOCA5OS44MTI1IDM5Mi40NDE0MDYgOTkuNzMwNDY5IDM5Mi44NTU0NjkgOTkuNTU4NTk0IEMgMzkzLjQxNzk2OSA5OS4zMjAzMTIgMzk0LjE2NDA2MiA5OC44MDA3ODEgMzk0LjU0Njg3NSA5Ny42Njc5NjkgQyAzOTYuNDU3MDMxIDkxLjk5NjA5NCAzODUuNjA1NDY5IDc1LjIyNjU2MiAzNzQuODY3MTg4IDY3LjI1MzkwNiAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZT0icmdiKDYxLjE3NzA2MyUsIDgxLjU2ODkwOSUsIDU2LjQ3MTI1MiUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDAuMDAxMDY3MjEgLTAuMDAwNjYwNDgzIEMgLTEuNTAwNjc1IC0wLjUyNDcwNiAtMy4yMzMxNTMgLTMuMTY4Mzk3IC00Ljk0NjA3NyAtNS4zMTE1MDggQyAtNi4zODkxNTcgLTcuMTE4MjkxIC04LjE2ODU2NSAtOS41MzUxNTcgLTExLjE0ODU4NCAtMTYuNzg1NzU1ICIgdHJhbnNmb3JtPSJtYXRyaXgoMC45OTg4NCwgMCwgMCwgLTAuOTk4ODQsIDE5NC4yNDUwMjgsIDEyMi4wNDYyMTUpIi8+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTMpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBzdHJva2U9InJnYig2MS4xNzcwNjMlLCA4MS41Njg5MDklLCA1Ni40NzEyNTIlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAtMC4wMDE2MzE5NiAtMC4wMDE0NTM4OSBDIC02LjA2MzM1MSAtMTQuNzUyOTQgLTIyLjkzNDQ4MiAtMjEuNzk2MjY2IC0zNy42ODU5NjggLTE1LjczNDU0NyBDIC01Mi40Mzc0NTQgLTkuNjcyODI4IC01OS40ODA3OCA3LjIwMjIxNCAtNTMuNDE5MDYxIDIxLjk1MzcgQyAtNDcuMzU3MzQzIDM2LjcwMTI3NSAtMzAuNDg2MjExIDQzLjc0ODUxMiAtMTUuNzM0NzI1IDM3LjY4Njc5MyBDIC0wLjk4MzIzOSAzMS42MjUwNzQgNi4wNjAwODcgMTQuNzUwMDMyIC0wLjAwMTYzMTk2IC0wLjAwMTQ1Mzg5IFogTSAtMC4wMDE2MzE5NiAtMC4wMDE0NTM4OSAiIHRyYW5zZm9ybT0ibWF0cml4KDAuOTk4ODQsIDAsIDAsIC0wLjk5ODg0LCAyMDcuODY0OTExLCAxNTQuNDU1NTc5KSIvPgo8L2c+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBzdHJva2U9InJnYig2MS4xNzcwNjMlLCA4MS41Njg5MDklLCA1Ni40NzEyNTIlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAtMC4wMDAzOTk2ODUgLTAuMDAxNjc1MzUgQyAtMC45NzgwOTYgLTEuMjUzMTI3IC0xLjAwOTM4MyAtNC40MTMwNDIgLTEuMjkwOTU5IC03LjEzODg2IEMgLTEuNTI5NTE3IC05LjQ0MjMxMyAtMS43MjExNDYgLTEyLjQzNzk3NiAtMC4zMDkzNTIgLTIwLjE0NjEzNSAiIHRyYW5zZm9ybT0ibWF0cml4KDAuOTk4ODQsIDAsIDAsIC0wLjk5ODg0LCAyNjUuNDU3NDMsIDExOC4zOTI4NTgpIi8+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTQpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBzdHJva2U9InJnYig2MS4xNzcwNjMlLCA4MS41Njg5MDklLCA1Ni40NzEyNTIlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAwLjAwMTUxMjYyIDAuMDAwMjU3OTg0IEMgMi44NzIwMyAtMTUuNjg5ODE2IC03LjUxODkyOSAtMzAuNzM0NjExIC0yMy4yMDUwOTMgLTMzLjYwNTEyOCBDIC0zOC44OTEyNTcgLTM2LjQ3NTY0NSAtNTMuOTM2MDUxIC0yNi4wODg1OTcgLTU2LjgxMDQ3OSAtMTAuMzk4NTIzIEMgLTU5LjY4MDk5NiA1LjI4NzY0MSAtNDkuMjkzOTQ4IDIwLjMzMjQzNiAtMzMuNjAzODc0IDIzLjIwNjg2NCBDIC0xNy45MTc3MSAyNi4wNzczODEgLTIuODcyOTE1IDE1LjY4NjQyMiAwLjAwMTUxMjYyIDAuMDAwMjU3OTg0IFogTSAwLjAwMTUxMjYyIDAuMDAwMjU3OTg0ICIgdHJhbnNmb3JtPSJtYXRyaXgoMC45OTg4NCwgMCwgMCwgLTAuOTk4ODQsIDI5NC40MzIwODMsIDEzOC4zMDEwMzkpIi8+CjwvZz4KPHBhdGggZmlsbC1ydWxlPSJub256ZXJvIiBmaWxsPSJyZ2IoNzMuNzI1ODkxJSwgNTguMDM5ODU2JSwgMzIuNTQ4NTIzJSkiIGZpbGwtb3BhY2l0eT0iMSIgZD0iTSA0MDMuMDExNzE5IDExNS41MTE3MTkgTCA0MDMuMDExNzE5IDE1Ni4zOTg0MzggQyA0MDMuMDExNzE5IDE3MC4yMzA0NjkgMzkyLjU3MDMxMiAxNzkuMzY3MTg4IDM3Ni45MTAxNTYgMTc5LjM2NzE4OCBDIDM2MS4yNTM5MDYgMTc5LjM2NzE4OCAzNTAuODk4NDM4IDE3MC4yMzA0NjkgMzUwLjg5ODQzOCAxNTYuMzk4NDM4IEwgMzUwLjg5ODQzOCAxMTUuNTExNzE5IEwgMzYzLjk0OTIxOSAxMTUuNTExNzE5IEwgMzYzLjk0OTIxOSAxNTUuMzU1NDY5IEMgMzYzLjk0OTIxOSAxNjIuNTc0MjE5IDM2OS4wODIwMzEgMTY3Ljg4MjgxMiAzNzYuOTEwMTU2IDE2Ny44ODI4MTIgQyAzODQuODI4MTI1IDE2Ny44ODI4MTIgMzg5Ljg3NSAxNjIuNTc0MjE5IDM4OS44NzUgMTU1LjM1NTQ2OSBMIDM4OS44NzUgMTE1LjUxMTcxOSBaIE0gNDAzLjAxMTcxOSAxMTUuNTExNzE5ICIvPgo8cGF0aCBmaWxsLXJ1bGU9Im5vbnplcm8iIGZpbGw9InJnYig3My43MjU4OTElLCA1OC4wMzk4NTYlLCAzMi41NDg1MjMlKSIgZmlsbC1vcGFjaXR5PSIxIiBkPSJNIDQ0OC4yNjk1MzEgMTI1LjYwMTU2MiBDIDQ0MS42NjAxNTYgMTI1LjYwMTU2MiA0MzguMDAzOTA2IDEyOC42NDg0MzggNDM3LjkxNzk2OSAxMzIuODI0MjE5IEMgNDM3LjgzMjAzMSAxMzcuMzQ3NjU2IDQ0Mi42MTcxODggMTM5LjQzMzU5NCA0NDguMDA3ODEyIDE0MC42NTIzNDQgTCA0NTMuNjY0MDYyIDE0Mi4wNDI5NjkgQyA0NjQuNDUzMTI1IDE0NC40ODA0NjkgNDcyLjU0Mjk2OSAxNDkuOTYwOTM4IDQ3Mi41NDI5NjkgMTYwLjQ4ODI4MSBDIDQ3Mi41NDI5NjkgMTcyLjA1ODU5NCA0NjMuNDk2MDk0IDE3OS4zNjcxODggNDQ4LjE4MzU5NCAxNzkuMzY3MTg4IEMgNDMyLjk2MDkzOCAxNzkuMzY3MTg4IDQyMy4yMTQ4NDQgMTcyLjMyMDMxMiA0MjIuODY3MTg4IDE1OC44MzU5MzggTCA0MzUuNTcwMzEyIDE1OC44MzU5MzggQyA0MzYuMDAzOTA2IDE2NS4xODM1OTQgNDQxLjA1MDc4MSAxNjguNDA2MjUgNDQ4LjAwNzgxMiAxNjguNDA2MjUgQyA0NTQuODgyODEyIDE2OC40MDYyNSA0NTkuMzIwMzEyIDE2NS4xODM1OTQgNDU5LjMyMDMxMiAxNjAuNDg4MjgxIEMgNDU5LjMyMDMxMiAxNTYuMjI2NTYyIDQ1NS40MDYyNSAxNTQuMjIyNjU2IDQ0OC41MzEyNSAxNTIuNDg0Mzc1IEwgNDQxLjY2MDE1NiAxNTAuODMyMDMxIEMgNDMxLjA0Njg3NSAxNDguMjIyNjU2IDQyNC41MTk1MzEgMTQyLjkxNDA2MiA0MjQuNTE5NTMxIDEzMy42OTE0MDYgQyA0MjQuNTE5NTMxIDEyMi4yMTA5MzggNDM0LjYxMzI4MSAxMTQuNjQwNjI1IDQ0OC4zNTkzNzUgMTE0LjY0MDYyNSBDIDQ2Mi4yNzczNDQgMTE0LjY0MDYyNSA0NzEuNSAxMjIuMzgyODEyIDQ3MS42NzE4NzUgMTMzLjUxOTUzMSBMIDQ1OS4xNDQ1MzEgMTMzLjUxOTUzMSBDIDQ1OC42MjEwOTQgMTI4LjU1ODU5NCA0NTQuNjIxMDk0IDEyNS42MDE1NjIgNDQ4LjI2OTUzMSAxMjUuNjAxNTYyICIvPgo8L3N2Zz4K" alt="루터스(Rootus)" width="104" height="40"></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#philosophy">교육 철학</a>
+      <a href="#curriculum">커리큘럼·시간표</a>
+      <a href="#finder">맞춤 반 찾기</a>
+      <a href="#contact">FAQ·상담 문의</a>
+    </nav>
+    <div class="sns" id="linksHeader"></div>
+  </div>
+</header>
+
+<!-- 2. 히어로 배너 -->
+<style>
+.hero{background:var(--band);padding:40px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+.hero small{display:inline-block;background:var(--card);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--brand)}
+.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.15;margin:16px 0 14px}
+.hero h1 span{display:block;color:var(--brand)}
+.hero h1 span::after{content:"";display:block;width:72px;height:6px;border-radius:6px;background:var(--sprout);margin-top:14px}
+.hero p{color:var(--soft);margin:0 0 26px;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.hero .art{width:78%;max-width:380px;justify-self:center;height:auto;display:block}
+@media(min-width:860px){.hero{padding:72px 0 84px}.hero .wrap{grid-template-columns:1.1fr .9fr}}
+</style>
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <small>초등 독서 · 비문학 논술 · 한국사 · 그림책 가치교육</small>
+      <h1>단순 문제 풀이를 넘어, <span>스스로 생각하고 표현하는 힘</span></h1>
+      <p>성품과 가치로 삶의 뿌리를 세우는 교육. 읽고, 묻고, 쓰고, 다시 고쳐 쓰며 아이의 생각에 단단한 뿌리를 내립니다.</p>
+      <div class="acts">
+        <a class="btn btn-main" href="#finder">우리 아이 맞춤 반 찾기</a>
+        <a class="btn btn-line" href="#curriculum">커리큘럼 보기</a>
+      </div>
+    </div>
+    <img class="art" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIxNzggODggNTk5LjQgNTk3LjQiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwLTAiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gMC4wNzQyMTg4IDAgTCA5NTIuNjI4OTA2IDAgTCA5NTIuNjI4OTA2IDc1Ni41MzEyNSBMIDAuMDc0MjE4OCA3NTYuNTMxMjUgWiBNIDAuMDc0MjE4OCAwICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMSI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAwLjA3NDIxODggMCBMIDkxMiAwIEwgOTEyIDc1Ni41MzEyNSBMIDAuMDc0MjE4OCA3NTYuNTMxMjUgWiBNIDAuMDc0MjE4OCAwICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtMiI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAxMTkgMCBMIDk1Mi42Mjg5MDYgMCBMIDk1Mi42Mjg5MDYgNzU2LjUzMTI1IEwgMTE5IDc1Ni41MzEyNSBaIE0gMTE5IDAgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0zIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDIxIDY4IEwgOTQ2IDY4IEwgOTQ2IDc1Ni41MzEyNSBMIDIxIDc1Ni41MzEyNSBaIE0gMjEgNjggIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC00Ij4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDE0MCA1MyBMIDk1Mi42Mjg5MDYgNTMgTCA5NTIuNjI4OTA2IDc1Ni41MzEyNSBMIDE0MCA3NTYuNTMxMjUgWiBNIDE0MCA1MyAiLz4KPC9jbGlwUGF0aD4KPGNsaXBQYXRoIGlkPSJjbGlwLTUiPgo8cGF0aCBjbGlwLXJ1bGU9Im5vbnplcm8iIGQ9Ik0gNzUgMCBMIDk1Mi42Mjg5MDYgMCBMIDk1Mi42Mjg5MDYgNzU2LjUzMTI1IEwgNzUgNzU2LjUzMTI1IFogTSA3NSAwICIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAtNiI+CjxwYXRoIGNsaXAtcnVsZT0ibm9uemVybyIgZD0iTSAwLjA3NDIxODggMCBMIDk1Mi42Mjg5MDYgMCBMIDk1Mi42Mjg5MDYgNzU2LjUzMTI1IEwgMC4wNzQyMTg4IDc1Ni41MzEyNSBaIE0gMC4wNzQyMTg4IDAgIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZT0icmdiKDczLjcyNTg5MSUsIDU4LjAzOTg1NiUsIDMyLjU0ODUyMyUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIC0wLjAwMTg2MDczIDAuMDAwNDgzOTA1IEMgNDIuODM1NiAyNy4xNDk1MDEgOTIuNTIyODM0IDQxLjU2ODAyMSAxNDMuMjM3NzI5IDQxLjU2ODAyMSBDIDI5MC4wMjUyOTEgNDEuNTY4MDIxIDQxMC44MTI2MjggLTc5LjIxOTMxNyA0MTAuODEyNjI4IC0yMjYuMDA2ODc4IEMgNDEwLjgxMjYyOCAtMzcyLjc5NDQ0IDI5MC4wMjUyOTEgLTQ5My41ODE3NzcgMTQzLjIzNzcyOSAtNDkzLjU4MTc3NyBDIDU0LjkzMzA4OSAtNDkzLjU4MTc3NyAtMjguMDg0NzYgLTQ2NS4wODQ2ODcgLTc3LjczNjgyNyAtNDAxLjI2NDE3OCBDIC04OC4xOTMxODQgLTM4Ny44MjI1MjMgLTEzNy4yMTYxNTEgLTMxNy45NTcxNzcgLTEyNC4zMzcxNyAtMjI2LjAwNjg3OCBDIC0xMTguMDg1MjM3IC0xODEuMzc1ODk1IC0xMDguNjAxODM3IC0xMzMuODI5OTQ4IC02OS4wNjIyNzEgLTEyNi45NDg5MTQgQyAtMzQuNjY0OTE5IC0xMjAuOTYyNjg5IDEwLjQ1MDU4OSAtMTYyLjU0OTc2MyA3LjUzMTcxOCAtMTk4LjM1NzcwNyBDIDQuNjk0OTA0IC0yMzMuMjA4MzIzIC00NC4yNDk5MTMgLTI2OS45OTMxMzEgLTEwOC44OTA5ODkgLTI1OC44MjE3MDkgIiB0cmFuc2Zvcm09Im1hdHJpeCgwLjk5OTY5MSwgMCwgMCwgLTAuOTk5NjkxLCAzMzUuNTA5NjczLCAxNjAuNzAzNjA5KSIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTEpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBzdHJva2U9InJnYig3My43MjU4OTElLCA1OC4wMzk4NTYlLCAzMi41NDg1MjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAwLjAwMDY0MzY3NyAwLjAwMDAzNjY3NDMgQyAwLjAwMDY0MzY3NyAtMTguMTU0MDEzIC0xNC43MTQ4NDMgLTMyLjg2OTQ5OSAtMzIuODY4ODkyIC0zMi44Njk0OTkgQyAtNTEuMDIyOTQxIC0zMi44Njk0OTkgLTY1LjczODQyNyAtMTguMTU0MDEzIC02NS43Mzg0MjcgMC4wMDAwMzY2NzQzIEMgLTY1LjczODQyNyAxOC4xNTQwODYgLTUxLjAyMjk0MSAzMi44Njk1NzIgLTMyLjg2ODg5MiAzMi44Njk1NzIgQyAtMTQuNzE0ODQzIDMyLjg2OTU3MiAwLjAwMDY0MzY3NyAxOC4xNTQwODYgMC4wMDA2NDM2NzcgMC4wMDAwMzY2NzQzIFogTSAwLjAwMDY0MzY3NyAwLjAwMDAzNjY3NDMgIiB0cmFuc2Zvcm09Im1hdHJpeCgwLjk5OTY5MSwgMCwgMCwgLTAuOTk5NjkxLCA0ODcuNTYxODU3LCA0MDIuMzk4NDc0KSIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTIpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBzdHJva2U9InJnYig3My43MjU4OTElLCA1OC4wMzk4NTYlLCAzMi41NDg1MjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAwLjAwMDQwMTI3NyAtMC4wMDA5NzY3NjYgQyAwLjAwMDQwMTI3NyAtMTguMTUxMTE4IC0xNC43MTUwODUgLTMyLjg3MDUxMiAtMzIuODY5MTM0IC0zMi44NzA1MTIgQyAtNTEuMDIzMTgzIC0zMi44NzA1MTIgLTY1LjczODY3IC0xOC4xNTExMTggLTY1LjczODY3IC0wLjAwMDk3Njc2NiBDIC02NS43Mzg2NyAxOC4xNTMwNzIgLTUxLjAyMzE4MyAzMi44Njg1NTkgLTMyLjg2OTEzNCAzMi44Njg1NTkgQyAtMTQuNzE1MDg1IDMyLjg2ODU1OSAwLjAwMDQwMTI3NyAxOC4xNTMwNzIgMC4wMDA0MDEyNzcgLTAuMDAwOTc2NzY2IFogTSAwLjAwMDQwMTI3NyAtMC4wMDA5NzY3NjYgIiB0cmFuc2Zvcm09Im1hdHJpeCgwLjk5OTY5MSwgMCwgMCwgLTAuOTk5NjkxLCA2MDkuODk0MTMsIDQxMi4wNDE5OTIpIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtMykiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZT0icmdiKDYxLjE3NzA2MyUsIDgxLjU2ODkwOSUsIDU2LjQ3MTI1MiUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIDAuMDAxODk4MDIgMC4wMDE4MjQzMyBDIC05LjQzMDcwNSAtMjguNTg5MDQ1IDguMzM2NTA2IC01NS4wOTcyMzkgMjcuNDcxMzI3IC01OC4yOTM1MzkgQyA0NS45MTQ1MjggLTYxLjM3MjYxNiA3MC4zNDAwNDcgLTQzLjU4OTc3NSA3Mi40NTc4ODkgLTE0Ljg5MzQwNSAiIHRyYW5zZm9ybT0ibWF0cml4KDAuOTk5NjkxLCAwLCAwLCAtMC45OTk2OTEsIDQ0OC40NjI5NDYsIDQ5Mi41NDg2OTkpIi8+CjwvZz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAtNCkiPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIHN0cm9rZT0icmdiKDYxLjE3NzA2MyUsIDgxLjU2ODkwOSUsIDU2LjQ3MTI1MiUpIiBzdHJva2Utb3BhY2l0eT0iMSIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBkPSJNIC0wLjAwMTQ3Nzg2IDAuMDAxMjk4OTIgQyAtMi45NDM3OTQgMi43NTYwNTcgLTEwLjA3NDkwNCA4LjYwMTYxNCAtMTkuOTEzODgzIDguOTM3NjU1IEMgLTM4LjYzNDUxNCA5LjU3NDU3MSAtNTEuNzkwOTI0IC01Ljc1NDM4NiAtNTEuNjU4MDcxIC0xNy45NTczNzcgQyAtNTEuNTg3NzM2IC0yNC43NDQ2MzIgLTU2LjE5MDcyMiAtNDUuMzc5OTE3IC0yNS4xMDY4OTUgLTQ3LjgyOTg5MyBDIC01LjQwOTQgLTQ5LjM4MTE1MyAwLjQ3OTEzOSAtNjcuMTI0OTIgLTAuMDAxNDc3ODYgLTc2LjA4NDcyIEMgLTAuNjgxMzc2IC04OC44ODU1NTIgLTE3LjY5ODM1NCAtMTAwLjYwNzkyNiAtMzMuNzAzMzAyIC0xMDEuMzYyMDY1IEMgLTQ5LjA1OTYxMSAtMTAyLjA4NDk0NSAtNjMuOTM5MjExIC05Mi43MzA0OTEgLTcyLjAwMDI5NiAtNzcuNjE2NDQ0ICIgdHJhbnNmb3JtPSJtYXRyaXgoMC45OTk2OTEsIDAsIDAsIC0wLjk5OTY5MSwgNjM2LjQ2MjQxNSwgNDg2LjQ4NTY3NCkiLz4KPC9nPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcC01KSI+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMzAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlPSJyZ2IoNjEuMTc3MDYzJSwgODEuNTY4OTA5JSwgNTYuNDcxMjUyJSkiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik0gMC4wMDAwMjIyODI4IC0wLjAwMDI3NjUzNSBDIC01Ljg4ODUxNyA0MS40MzgzMTQgLTI1LjQxNzk5MSA2MS43MjU4MzUgLTQ3Ljk5OTE5IDg3LjgzMTU2MSBDIC03My4yNTMwOSAxMTcuMDE2MzY0IC04OS4wMzUzMTIgMTM0Ljc5NTI5NyAtMTA4LjI1NjA5OCAxMzcuMzYyNDk3IEMgLTEwOS4yNjgxMjkgMTM3LjQ5NTM1IC0xMzIuODQ1NzMgMTQwLjMzOTk4IC0xNDEuNjIxODggMTI2LjYzNjUyNSBDIC0xNDkuMDkyOTQgMTE0Ljk2ODg1NiAtMTQzLjA0NDE5NSA5NS42NTQyOTIgLTEzMi4yNTU3MDQgODYuMjk5ODM4IEMgLTEwNy4zOTI1NDkgNjQuNzM0NTc4IC00My41MDE3MDYgODQuMDEwMDY3IC0zMC42MjI3MjUgMTIwLjAwMTY2MiBDIC0zMC4yMjAyNTcgMTIxLjExNTI4NyAtMjEuNzY4NDI1IDE0NS44MzM4NjUgLTM2LjI1MzM3MiAxNTguODEwNTMzIEMgLTQ2LjI1NjQ2NCAxNjcuNzY2NDI2IC02NC4xMjkxNzYgMTY4LjM5NTUyNyAtNzUuNTc0MTIgMTU4LjgxMDUzMyBDIC04NS4yMzMzNTYgMTUwLjcxODE4OCAtODYuMTU5NDIzIDEzOC44MzE3MDEgLTg2LjI5NjE4NCAxMzYuMzM4NzQzICIgdHJhbnNmb3JtPSJtYXRyaXgoMC45OTk2OTEsIDAsIDAsIC0wLjk5OTY5MSwgNjQ0Ljc4OTA0LCAzOTAuNTE1MzQ5KSIvPgo8L2c+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwLTYpIj4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI1MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBzdHJva2U9InJnYig3My43MjU4OTElLCA1OC4wMzk4NTYlLCAzMi41NDg1MjMlKSIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSAwLjAwMTA5OTg3IDAuMDAwODYzNDk0IEMgNy45MTc2MDkgMi40ODk5MTQgMTkuMDk2ODQ2IDQuNDMxOTIxIDMxLjIyOTUwMyAxLjI2Njg4IEMgNTYuMTYyOTkyIC01LjIzNTEzIDc1LjExMDI1NSAtMzAuNjcyNjgxIDc5LjMwNjg2NCAtNjIuOTc5NTQyICIgdHJhbnNmb3JtPSJtYXRyaXgoMC45OTk2OTEsIDAsIDAsIC0wLjk5OTY5MSwgMjc1LjY3MDc3NSwgNDE5LjI1MDg2MykiLz4KPC9nPgo8L3N2Zz4K" alt="루터스 원형 로고: 뿌리와 새싹이 어우러진 Rootus 글자" width="380" height="380">
+  </div>
+</div>
+
+<!-- 3. 교육 철학 -->
+<style>
+.values{display:grid;gap:16px}
+.value{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.value i{display:flex;width:52px;height:52px;border-radius:14px;background:var(--tint);align-items:center;justify-content:center;margin-bottom:16px}
+.value h3{font-size:20px;margin-bottom:8px}
+.value p{margin:0;color:var(--soft)}
+@media(min-width:860px){.values{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="philosophy">
+  <div class="wrap">
+    <h2>루터스가 아이를 가르치는 방식</h2>
+    <p class="lead">정답을 고르는 연습 대신, 생각의 뿌리를 기르는 세 가지 원칙이 있어요.</p>
+    <div class="values">
+      <article class="value">
+        <i><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#BC9453" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M18 18l6 6M9 12l2 2 4-4"/></svg></i>
+        <h3>팩트체크 습관과 생각 근육</h3>
+        <p>지문을 읽고 문제만 푸는 수업은 하지 않아요. 글 속 단서와 원인을 스스로 찾아내는 사고력 훈련으로 생각 근육을 키웁니다.</p>
+      </article>
+      <article class="value">
+        <i><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#BC9453" stroke-width="2.4" stroke-linecap="round"><path d="M4 6c4-2 7-2 10 1 3-3 6-3 10-1v16c-4-2-7-2-10 1-3-3-6-3-10-1z"/><path d="M14 7v16"/></svg></i>
+        <h3>깊이 있는 배경지식 수업</h3>
+        <p>지금 시대의 통계와 사례, 뇌과학·심리학 원리를 이야기처럼 풀어 전해요. 아는 것이 많아질수록 읽는 깊이도 달라집니다.</p>
+      </article>
+      <article class="value">
+        <i><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#BC9453" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h14v10H9l-5 4z"/><path d="M12 20h7l5 4V12h-2"/></svg></i>
+        <h3>패들렛 ‘생각핑퐁’ 개별 피드백</h3>
+        <p>수업 뒤 쓴 초고에 선생님이 한 명 한 명 피드백을 남기고, 다음 주 퇴고까지 이어지는 맞춤형 글쓰기 지도를 해요.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 커리큘럼·시간표 -->
+<style>
+#curriculum{background:var(--card);border-block:1px solid var(--line)}
+.notice{background:var(--tint);border-left:4px solid var(--point);border-radius:10px;padding:12px 16px;font-weight:600;margin:0 0 20px;font-size:16px}
+.term{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.term span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.tt-h{font-size:20px;color:var(--brand);margin:8px 0 12px}
+.tt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px 4px}
+.tt{display:grid;grid-template-columns:76px repeat(4,minmax(104px,1fr));gap:6px;min-width:520px}
+.tt .th{background:var(--main);color:#fff;font-weight:700;text-align:center;padding:10px 4px;border-radius:10px;font-size:15px}
+.tt .rh{background:var(--tint);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 4px;line-height:1.3}
+.tt .empty{border-radius:12px;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(188,148,83,.08) 8px 16px)}
+.tt button{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;background:var(--card);color:var(--ink);cursor:pointer;text-align:center;font-size:14px;line-height:1.35;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tt button small{font-size:12px;font-weight:700;color:var(--brand)}
+.tt button b{font-size:14px}
+.tt button em{font-style:normal;font-size:12px;color:var(--soft)}
+.tt button.am{background:#FBF1DE;border-color:#EBD7B4}
+.tt button.pm{background:#EFE3D2;border-color:#DCC6A6}
+.tt button.mid{grid-column:span 4;min-height:72px;background:var(--bg);border-style:dashed;border-color:var(--point)}
+.tt button:hover{border-color:var(--main)}
+.tt-tip{font-size:14px;color:var(--soft);margin:8px 0 32px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.tab b{display:inline-block;margin-left:6px;min-width:22px;padding:0 6px;border-radius:999px;background:var(--line);font-size:13px}
+.tab[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.tab[aria-pressed=true] b{background:var(--sand);color:var(--dark)}
+.wish{display:none;flex-wrap:wrap;align-items:center;gap:8px;background:var(--bg);border:1px dashed var(--point);border-radius:14px;padding:12px 14px;margin-bottom:20px;font-size:15px}
+.wish.on{display:flex}
+.wish strong{color:var(--brand)}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.wish button{margin-left:auto;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
+.cards{display:grid;gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .type{font-size:14px;font-weight:700;color:var(--brand)}
+.card h3{font-size:20px}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px}
+.card dt{color:var(--soft)}.card dd{margin:0;font-weight:600}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--brand)}
+.tags span.hot{background:var(--sprout);color:var(--dark)}
+.acts2{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more{min-height:44px;border-radius:12px;border:0;background:var(--main);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.heart{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.heart[aria-pressed=true]{border-color:var(--point);color:var(--brand);background:var(--tint)}
+.heart svg{fill:none;stroke:currentColor;stroke-width:2}
+.heart[aria-pressed=true] svg{fill:currentColor}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="curriculum">
+  <div class="wrap">
+    <h2>커리큘럼·시간표</h2>
+    <p class="lead">학년별로 열리는 정규반과 겨울방학 특강을 한눈에 확인하세요.</p>
+    <p class="notice" id="gradeNotice"></p>
+    <div class="term" id="term"></div>
+    <h3 class="tt-h">2027 겨울방학 주간 시간표</h3>
+    <div class="tt-wrap"><div class="tt" id="tt" role="table" aria-label="주간 시간표"></div></div>
+    <p class="tt-tip">칸을 누르면 수업 자세히 보기가 열려요.</p>
+    <h3 class="tt-h">수업별 안내</h3>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="학년별 필터"></div>
+    <div class="wish" id="wish" aria-live="polite"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- 5. 맞춤 반 찾기 -->
+<style>
+.finder{display:grid;gap:24px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0}
+.q legend{font-weight:800;font-size:18px;padding:0;margin-bottom:12px;color:var(--brand)}
+.q legend span{display:inline-block;background:var(--sprout);color:var(--dark);font-size:14px;padding:1px 8px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:16px;line-height:1.35}
+.opt small{font-weight:500;color:var(--soft);font-size:13px}
+.opt input:checked+span{border-color:var(--main);background:var(--main);color:#fff}
+.opt input:checked+span small{color:var(--sand)}
+.opt input:focus-visible+span{outline:3px solid var(--point);outline-offset:2px}
+.q.bad{border-color:var(--err)}
+#recBtn{width:100%;min-height:56px;font-size:18px}
+.result{display:none;gap:14px}
+.result.on{display:grid}
+.r1{background:var(--main);color:#fff;border-radius:20px;padding:26px 24px}
+.r1 .rank{display:inline-block;background:var(--sprout);color:var(--dark);font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px}
+.r1 h3{font-size:26px;margin:12px 0 4px}
+.r1 .when{color:var(--sand);font-weight:700;margin:0 0 14px}
+.r1 ul{margin:0 0 20px;padding-left:20px;color:#fdfaf5}
+.r1 li+li{margin-top:6px}
+.r1 .btn{width:100%}
+.r2{background:var(--card);border:1.5px dashed var(--point);border-radius:18px;padding:20px 22px}
+.r2 .rank{color:var(--brand);font-weight:800;font-size:14px}
+.r2 h4{margin:4px 0;font-size:19px}
+.r2 p{margin:0;color:var(--soft);font-size:16px}
+@media(min-width:900px){.finder{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.result{position:sticky;top:84px}}
+</style>
+<section id="finder">
+  <div class="wrap">
+    <h2>우리 아이 맞춤 반 찾기</h2>
+    <p class="lead">세 가지만 골라 주세요. 지금 아이에게 가장 잘 맞는 반을 찾아 드릴게요.</p>
+    <div class="finder">
+      <form id="recForm" novalidate>
+        <fieldset class="q" id="qGrade"><legend><span>Q1</span>아이의 예비 학년은요?</legend><div class="opts" id="optGrade"></div><p class="err" id="errGrade">예비 학년을 골라 주세요.</p></fieldset>
+        <fieldset class="q" id="qArea" style="margin-top:14px"><legend><span>Q2</span>어떤 힘을 키워 주고 싶으세요?</legend><div class="opts" id="optArea"></div><p class="err" id="errArea">키워 주고 싶은 영역을 하나 골라 주세요.</p></fieldset>
+        <fieldset class="q" id="qTime" style="margin-top:14px"><legend><span>Q3</span>희망하는 시간대는요?</legend><div class="opts" id="optTime"></div><p class="err" id="errTime">희망 시간대를 골라 주세요.</p></fieldset>
+        <button class="btn btn-main" id="recBtn" type="submit" style="margin-top:18px">맞춤 반 추천받기</button>
+      </form>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQ · 상담 문의 -->
+<style>
+#contact{background:var(--card);border-top:1px solid var(--line)}
+.contact{display:grid;gap:36px}
+.contact h3{font-size:22px;color:var(--brand);margin-bottom:14px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:10px}
+summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:700;position:relative;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--point);font-weight:500}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 18px 18px;color:var(--soft)}
+.gen{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px;font-size:16px}
+.field label em{color:var(--err);font-style:normal}
+.field select,.field textarea{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;font-size:16px}
+.field textarea{min-height:96px;resize:vertical}
+.field.bad select{border-color:var(--err)}
+.preview{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:16px;margin:6px 0 14px;min-height:120px}
+.preview.empty{color:var(--soft)}
+#copyBtn{width:100%}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links:empty{display:none}
+.phone{margin:12px 0 0;text-align:center;font-size:16px;color:var(--soft)}
+.phone:empty{display:none}
+.phone a{color:var(--brand);font-weight:700;text-decoration:none}
+.links a{flex:1 1 0;min-width:88px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.ico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:24px;height:24px}
+.ico.kakao{background:#FEE500;color:#3C1E1E}
+.ico.blog{background:#03C75A;color:#fff}
+.ico.insta{background:#D6336C;color:#fff}
+.sns{display:flex;gap:6px}
+.sns:empty{display:none}
+.sns a{display:flex;text-decoration:none;border-radius:50%}
+.sns .ico{width:40px;height:40px}
+.sns .ico svg{width:22px;height:22px}
+@media(min-width:900px){.contact{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <h2>FAQ·상담 문의</h2>
+    <p class="lead">자주 묻는 질문을 먼저 확인하고, 궁금한 점은 상담 문구로 편하게 남겨 주세요.</p>
+    <div class="contact">
+      <div>
+        <h3>자주 묻는 질문</h3>
+        <div id="faq"></div>
+      </div>
+      <div>
+        <h3>상담 문의 문구 만들기</h3>
+        <form class="gen" id="genForm" novalidate>
+          <div class="field" id="fGrade"><label for="cGrade">아이 예비 학년 <em>*</em></label><select id="cGrade"></select><p class="err" id="errCGrade">아이의 예비 학년을 골라 주세요.</p></div>
+          <div class="field" id="fClass"><label for="cClass">희망 반 <em>*</em></label><select id="cClass"></select><p class="err" id="errCClass">상담받고 싶은 반을 골라 주세요.</p></div>
+          <div class="field"><label for="cMemo">궁금한 점 (선택)</label><textarea id="cMemo" placeholder="예: 아이가 글쓰기를 어려워하는데 따라갈 수 있을까요?"></textarea></div>
+          <p style="margin:0;font-weight:700;font-size:16px">미리 보기</p>
+          <div class="preview empty" id="preview">학년과 희망 반을 고르면 문의 문구가 여기에 완성돼요.</div>
+          <button class="btn btn-main" id="copyBtn" type="submit">복사하기</button>
+          <div class="links" id="linksContact"></div>
+          <p class="phone" id="phone"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--main);color:#fbf7f0;padding:36px 0;font-size:15px}
+footer strong{color:#fff;font-size:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;width:max-content;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer>
+  <div class="wrap">
+    <strong>루터스(Rootus) 독서가치교육</strong>
+    <p style="margin:8px 0 0">성품과 가치로 삶의 뿌리를 세우는 교육<br>초등 독서 · 비문학 논술 · 한국사 · 그림책 가치교육</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(40,28,16,.55)}
+.modal.on{display:flex}
+.sheet{position:relative;background:var(--bg);border-radius:20px;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.sheet-head{background:var(--band);padding:24px 60px 20px 22px;border-radius:20px 20px 0 0}
+.sheet-head .badge{display:inline-block;background:var(--main);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.sheet-head h3{font-size:24px;margin:10px 0 8px}
+.sheet-head dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px}
+.sheet-head dt{color:var(--soft)}.sheet-head dd{margin:0;font-weight:700}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.sheet-body{padding:6px 22px 22px}
+.sheet-body h4{font-size:17px;color:var(--brand);margin:20px 0 8px;display:flex;align-items:center;gap:8px}
+.sheet-body h4 span{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--sprout);color:var(--dark);font-size:13px;align-items:center;justify-content:center}
+.sheet-body ul{margin:0;padding-left:20px}
+.sheet-body li{margin:4px 0}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0}
+.info dt{color:var(--soft)}.info dd{margin:0;font-weight:700}
+.sheet-foot{padding:0 22px 22px}
+.sheet-foot .btn{width:100%}
+body.lock{overflow:hidden}
+</style>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" type="button" id="mClose" aria-label="닫기">×</button>
+    <div class="sheet-head">
+      <span class="badge" id="mType"></span>
+      <h3 id="mTitle"></h3>
+      <dl><dt>대상</dt><dd id="mTarget"></dd><dt>일정</dt><dd id="mWhen"></dd></dl>
+    </div>
+    <div class="sheet-body">
+      <h4><span>1</span>이런 아이에게 추천해요</h4>
+      <ul id="mFor"></ul>
+      <h4><span>2</span>수업 방식 안내</h4>
+      <ul id="mMethod"></ul>
+      <h4><span>3</span>교재·준비물 및 수강료</h4>
+      <dl class="info"><dt>교재·준비물</dt><dd id="mMat"></dd><dt>회차</dt><dd id="mCount"></dd><dt>수강료</dt><dd id="mFee"></dd></dl>
+    </div>
+    <div class="sheet-foot"><button class="btn btn-point" type="button" id="mConsult">이 반으로 상담 문구 만들기</button></div>
+  </div>
+</div>
+
+<script>
+{
+const C = ROOTUS;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cls = id => C.classes.find(c => c.id === id);
+const gradeLabel = id => (C.grades.find(g => g.id === id) || {}).label || '';
+const timeLabel = id => (C.times.find(t => t.id === id) || {}).label || '';
+const dupTitle = c => C.classes.filter(x => x.title === c.title).length > 1;
+const fullName = c => dupTitle(c) ? `${c.title} (${c.time === 'morning' ? '오전 특강' : '정규'})` : c.title;
+const scheduleFor = (c, g) => (c.sessions && c.sessions[g]) || c.schedule;
+
+/* ---------- 찜하기 (localStorage) ---------- */
+const WKEY = 'rootus_wishlist_v1';
+let wish = [];
+try { wish = JSON.parse(localStorage.getItem(WKEY)) || []; } catch (e) { wish = []; }
+const saveWish = () => { try { localStorage.setItem(WKEY, JSON.stringify(wish)); } catch (e) {} };
+
+/* ---------- 커리큘럼 ---------- */
+$('gradeNotice').textContent = C.gradeNotice;
+$('term').innerHTML = (C.termNotice || []).map(t => `<span>${esc(t)}</span>`).join('');
+
+/* ---------- 주간 시간표 ---------- */
+const DAYS = ['월', '화', '수', '목'];
+const ROWS = [{ r: 'am', label: '10:30 ~' }, { r: 'mid', label: '13:00 ~<br>17:00' }, { r: 'pm', label: '20:00 ~' }];
+const ttCell = (c, r) => `<button type="button" class="${r}" data-more="${c.id}" role="cell">
+  <small>${r === 'am' ? '오전 특강' : r === 'pm' ? '정규 수업' : '1:1 PRIVATE CLASS'}</small>
+  <b>${esc(c.title.replace(' (PRIVATE CLASS)', ''))}</b><em>${esc(c.target)} · ${esc(c.detail.count.replace(' · 회당 ', ' / '))}</em></button>`;
+function renderTimetable() {
+  let h = '<div class="th">시간</div>' + DAYS.map(d => `<div class="th">${d}</div>`).join('');
+  ROWS.forEach(row => {
+    h += `<div class="rh">${row.label}</div>`;
+    const all = C.classes.find(c => (c.slots || []).some(s => s.r === row.r && s.d === 'all'));
+    if (all) { h += ttCell(all, row.r); return; }
+    DAYS.forEach(d => {
+      const c = C.classes.find(c => (c.slots || []).some(s => s.r === row.r && s.d === d));
+      h += c ? ttCell(c, row.r) : '<div class="empty" aria-hidden="true"></div>';
+    });
+  });
+  $('tt').innerHTML = h;
+}
+renderTimetable();
+const TABS = [
+  { id: 'all', label: '전체' },
+  { id: 'g12', label: '예비초1~2' },
+  { id: 'g34', label: '예비초3~4' },
+  { id: 'g56', label: '예비초5~6' },
+  { id: 'oneone', label: '1:1 맞춤' }
+];
+let curTab = 'all';
+const inTab = (c, t) => t === 'all' || c.tabs.includes(t);
+
+function renderTabs() {
+  $('tabs').innerHTML = TABS.map(t =>
+    `<button class="tab" type="button" data-tab="${t.id}" aria-pressed="${t.id === curTab}">${esc(t.label)}<b>${C.classes.filter(c => inTab(c, t.id)).length}</b></button>`
+  ).join('');
+}
+function renderCards() {
+  $('cards').innerHTML = C.classes.filter(c => inTab(c, curTab)).map(c => {
+    const on = wish.includes(c.id);
+    const when = c.sessions ? Object.values(c.sessions).join('<br>') : esc(c.schedule);
+    return `<article class="card" id="card-${c.id}">
+      <div class="type">${esc(c.type)}</div>
+      <h3>${esc(c.title)}</h3>
+      <dl><dt>대상</dt><dd>${esc(c.target)}</dd><dt>시간</dt><dd>${when}</dd></dl>
+      <p>${esc(c.desc)}</p>
+      <div class="tags">${c.badge ? `<span class="hot">${esc(c.badge)}</span>` : ''}${c.facts.map(f => `<span>${esc(f)}</span>`).join('')}</div>
+      <div class="acts2">
+      <button class="more" type="button" data-more="${c.id}">자세히 보기</button>
+      <button class="heart" type="button" data-wish="${c.id}" aria-pressed="${on}">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>
+        ${on ? '찜한 수업' : '찜하기'}
+      </button>
+      </div>
+    </article>`;
+  }).join('');
+}
+function renderWish() {
+  const box = $('wish');
+  const list = wish.map(cls).filter(Boolean);
+  box.classList.toggle('on', list.length > 0);
+  box.innerHTML = list.length
+    ? `<strong>찜한 수업 ${list.length}개</strong>${list.map(c => `<span class="chip">${esc(fullName(c))}</span>`).join('')}<button type="button" id="wishClear">모두 지우기</button>`
+    : '';
+}
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  curTab = b.dataset.tab; renderTabs(); renderCards();
+});
+$('cards').addEventListener('click', e => {
+  const m = e.target.closest('[data-more]');
+  if (m) { openModal(m.dataset.more, m); return; }
+  const b = e.target.closest('[data-wish]'); if (!b) return;
+  const id = b.dataset.wish;
+  wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
+  saveWish(); renderCards(); renderWish();
+});
+$('wish').addEventListener('click', e => {
+  if (e.target.id !== 'wishClear') return;
+  wish = []; saveWish(); renderCards(); renderWish();
+});
+
+/* ---------- 맞춤 반 찾기 ---------- */
+const optHTML = (name, items) => items.map(it =>
+  `<label class="opt"><input type="radio" name="${name}" id="${name}-${it.id}" value="${it.id}"><span>${esc(it.label)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span></label>`
+).join('');
+$('optGrade').innerHTML = optHTML('grade', C.grades);
+$('optArea').innerHTML = optHTML('area', C.areas);
+$('optTime').innerHTML = optHTML('time', C.times);
+
+const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+const canTake = (c, g) => c.tabs.includes(g);
+
+const sameTitle = (a, b) => cls(a) && cls(b) && cls(a).title === cls(b).title;
+function pickByTime(t, g, exclude) {
+  const order = t === 'morning' ? ['nonficAm', 'historyAm', 'classic', 'picture'] : ['history', 'nonfic'];
+  return order.find(id => id !== exclude && !sameTitle(id, exclude) && canTake(cls(id), g)) || 'oneone';
+}
+
+/* 추천 규칙
+   1) 1:1 개별 시간 조율 → 1:1 맞춤 수업 1순위, 학년·영역에 맞는 그룹 반 2순위
+   2) 예비초1~2 → 그림책 예술수업 1순위
+   3) 영역·학년·시간대가 모두 맞는 반 1순위 → 없으면 영역·학년이 맞는 반(시간대 다름) 1순위 + 시간대가 맞는 반 2순위
+   4) 예비초3~6이 그림책 영역을 고르면 같은 학년의 깊이 읽기 반으로 안내 */
+function recommend(g, a, t) {
+  const area = C.areas.find(x => x.id === a);
+  const areaFit = area.classes.filter(id => canTake(cls(id), g));
+  let first, second, why2, mismatch = false, pictureAlt = false;
+
+  if (t === 'oneone') {
+    first = 'oneone';
+    second = areaFit[0] || (g === 'g12' ? 'picture' : pickByTime('morning', g));
+    why2 = '선택하신 학년·영역에 맞는 그룹 수업이에요. 친구들과 함께 배우는 수업도 비교해 보세요.';
+  } else if (g === 'g12') {
+    first = 'picture';
+    second = 'oneone';
+    why2 = '그림책 말고 다른 영역도 아이 속도에 맞춰 배우고 싶다면 1:1 수업도 함께 살펴보세요.';
+    mismatch = t !== 'morning';
+  } else if (!areaFit.length) {
+    first = pickByTime(t, g);
+    second = 'oneone';
+    why2 = '고르신 영역을 아이에게 맞춰 따로 배우고 싶다면 1:1 수업도 좋아요.';
+    pictureAlt = true;
+  } else {
+    const exact = areaFit.find(id => cls(id).time === t);
+    if (exact) {
+      first = exact;
+      second = pickByTime(t, g, first);
+      why2 = second === 'oneone'
+        ? '아이 속도에 맞춰 더 깊이 배우고 싶다면 1:1 수업도 함께 살펴보세요.'
+        : `같은 ${timeLabel(t)} 시간대에 함께 들어 볼 만한 수업이에요.`;
+    } else {
+      first = areaFit[0];
+      mismatch = true;
+      second = pickByTime(t, g, first);
+      why2 = `희망하신 ${timeLabel(t)} 시간대에 맞는 수업이에요.`;
+    }
+  }
+
+  const fc = cls(first);
+  let line2;
+  if (pictureAlt) line2 = a === 'picture'
+    ? '그림책 예술수업은 초1~2 대상이라, 같은 학년에서 깊이 읽고 마음을 표현하는 이 수업을 먼저 추천해요.'
+    : `고르신 영역은 지금 학년에 맞는 그룹 수업이 없어, 희망 시간대에 들을 수 있는 수업을 먼저 추천해요.`;
+  else if (first === 'oneone') line2 = '월~목 13:00~17:00 사이에서 아이 일정에 맞춰 요일·시간을 함께 정해요.';
+  else if (g === 'g12' && a !== 'picture') line2 = '예비초1~2는 그림책 예술수업으로 루터스를 시작해요. 고르신 영역은 상담에서 함께 이야기 나눠요.';
+  else if (mismatch) line2 = `희망 시간대와는 다르지만(${fc.schedule}) 키워 주고 싶은 영역에 가장 꼭 맞아 1순위로 골랐어요. 시간대가 맞는 수업은 아래에 함께 안내해 드려요.`;
+  else line2 = `희망하신 ${timeLabel(t)} 시간인 ${fc.schedule}에 수업해요.`;
+
+  return { first, second, lines: [fc.reason, line2], why2 };
+}
+
+let lastRec = null;
+$('recForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const g = val('grade'), a = val('area'), t = val('time');
+  [['qGrade', 'errGrade', g], ['qArea', 'errArea', a], ['qTime', 'errTime', t]].forEach(([q, er, v]) => {
+    $(q).classList.toggle('bad', !v); $(er).classList.toggle('on', !v);
+  });
+  if (!g || !a || !t) {
+    $('result').classList.remove('on');
+    const firstBad = !g ? 'qGrade' : !a ? 'qArea' : 'qTime';
+    $(firstBad).scrollIntoView({ block: 'center' });
+    return;
+  }
+  const r = recommend(g, a, t);
+  lastRec = { g, ...r };
+  const f = cls(r.first), s = cls(r.second);
+  $('result').innerHTML = `
+    <div class="r1">
+      <span class="rank">1순위 추천</span>
+      <h3>${esc(f.title)}</h3>
+      <p class="when">${esc(f.target)} · ${esc(scheduleFor(f, g))}</p>
+      <ul>${r.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+      <button class="btn btn-point" type="button" id="toConsult">이 반으로 상담 문구 만들기</button>
+    </div>
+    ${s ? `<div class="r2">
+      <div class="rank">함께 고려해 볼 2순위</div>
+      <h4>${esc(s.title)}</h4>
+      <p><b>${esc(scheduleFor(s, g))}</b><br>${esc(r.why2)}</p>
+    </div>` : ''}`;
+  $('result').classList.add('on');
+  if (innerWidth < 900) $('result').scrollIntoView({ block: 'start' });
+});
+document.addEventListener('change', e => {
+  const map = { grade: ['qGrade', 'errGrade'], area: ['qArea', 'errArea'], time: ['qTime', 'errTime'] };
+  const m = map[e.target.name]; if (!m) return;
+  $(m[0]).classList.remove('bad'); $(m[1]).classList.remove('on');
+});
+$('result').addEventListener('click', e => {
+  if (e.target.id !== 'toConsult' || !lastRec) return;
+  $('cGrade').value = lastRec.g;
+  $('cClass').value = lastRec.first;
+  updatePreview();
+  $('contact').scrollIntoView({ block: 'start' });
+  setTimeout(() => $('cMemo').focus({ preventScroll: true }), 500);
+});
+
+/* ---------- FAQ ---------- */
+$('faq').innerHTML = C.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+
+/* ---------- 상담 문구 생성기 ---------- */
+$('cGrade').innerHTML = '<option value="">학년을 골라 주세요</option>' + C.grades.map(g => `<option value="${g.id}">${esc(g.label)}</option>`).join('');
+$('cClass').innerHTML = '<option value="">반을 골라 주세요</option>' + C.classes.map(c => `<option value="${c.id}">${esc(fullName(c))}</option>`).join('');
+/* ---------- 외부 채널 바로가기 (주소가 비면 숨김) ---------- */
+const ICONS = {
+  kakao: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.9 4.5-3c.5.1 1.1.1 1.6.1 5.2 0 9.4-3.3 9.4-7.3S17.2 3.5 12 3.5z"/></svg>',
+  blog:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  insta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>'
+};
+const LINKS = [
+  { key: 'kakaoUrl', cls: 'kakao', label: '카카오톡 상담' },
+  { key: 'blogUrl',  cls: 'blog',  label: '네이버 블로그' },
+  { key: 'instaUrl', cls: 'insta', label: '인스타그램' }
+].filter(l => C[l.key] && /^https?:\/\//.test(C[l.key]));
+const iconLink = (l, withLabel) =>
+  `<a href="${esc(C[l.key])}" target="_blank" rel="noopener" aria-label="${l.label} (새 창)" title="${l.label}"><span class="ico ${l.cls}">${ICONS[l.cls]}</span>${withLabel ? `<span>${l.label}</span>` : ''}</a>`;
+$('linksHeader').innerHTML = LINKS.map(l => iconLink(l, false)).join('');
+$('linksContact').innerHTML = LINKS.map(l => iconLink(l, true)).join('');
+if (C.phone) $('phone').innerHTML = `전화 문의 <a href="tel:${esc(C.phone.replace(/[^0-9+]/g, ''))}">${esc(C.phone)}</a>`;
+
+function message() {
+  const g = $('cGrade').value, c = cls($('cClass').value), memo = $('cMemo').value.trim();
+  if (!g || !c) return '';
+  return `안녕하세요, 루터스 선생님!\n${gradeLabel(g)} 아이를 둔 학부모입니다.\n‘${c.title}’ 수업(${scheduleFor(c, g)})에 관심이 있어 문의드려요.\n\n${memo ? '궁금한 점: ' + memo : '수업 일정과 신청 방법을 안내받고 싶어요.'}\n\n편하실 때 답변 부탁드립니다. 감사합니다 :)`;
+}
+function updatePreview() {
+  const m = message();
+  $('preview').textContent = m || '학년과 희망 반을 고르면 문의 문구가 여기에 완성돼요.';
+  $('preview').classList.toggle('empty', !m);
+  if ($('cGrade').value) { $('fGrade').classList.remove('bad'); $('errCGrade').classList.remove('on'); }
+  if ($('cClass').value) { $('fClass').classList.remove('bad'); $('errCClass').classList.remove('on'); }
+}
+['cGrade', 'cClass', 'cMemo'].forEach(id => $(id).addEventListener('input', updatePreview));
+
+let toastTimer;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2000);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); return ok;
+}
+$('genForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const noG = !$('cGrade').value, noC = !$('cClass').value;
+  $('fGrade').classList.toggle('bad', noG); $('errCGrade').classList.toggle('on', noG);
+  $('fClass').classList.toggle('bad', noC); $('errCClass').classList.toggle('on', noC);
+  if (noG || noC) return;
+  const text = message();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (err) { ok = fallbackCopy(text); }
+  toast(ok ? '복사했어요! 카카오톡에 붙여넣어 문의해 주세요' : '복사가 막혀 있어요. 미리 보기 문구를 길게 눌러 직접 복사해 주세요');
+});
+
+/* ---------- 자세히 보기 팝업 ---------- */
+let modalId = null, lastFocus = null, savedY = 0;
+const li = arr => arr.map(t => `<li>${esc(t)}</li>`).join('');
+function lockScroll(on) {
+  const b = document.body, r = document.documentElement;
+  if (on) {
+    savedY = window.pageYOffset;
+    b.classList.add('lock');
+    b.style.position = 'fixed'; b.style.top = -savedY + 'px'; b.style.left = '0'; b.style.right = '0';
+  } else {
+    b.classList.remove('lock');
+    b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = '';
+    const prev = r.style.scrollBehavior; r.style.scrollBehavior = 'auto';
+    window.scrollTo(0, savedY); r.style.scrollBehavior = prev;
+  }
+}
+function openModal(id, from) {
+  const c = cls(id); if (!c) return;
+  const d = c.detail || {};
+  modalId = id; lastFocus = from || null;
+  $('mType').textContent = c.type;
+  $('mTitle').textContent = c.title;
+  $('mTarget').textContent = c.target;
+  $('mWhen').innerHTML = c.sessions ? Object.values(c.sessions).map(esc).join('<br>') : esc(c.schedule);
+  $('mFor').innerHTML = li(d.forWho || []);
+  $('mMethod').innerHTML = li(d.method || []);
+  $('mMat').textContent = d.materials || '상담 시 안내';
+  $('mCount').textContent = d.count || '상담 시 안내';
+  $('mFee').textContent = d.fee || '상담 시 안내';
+  lockScroll(true);
+  $('modal').classList.add('on'); $('modal').setAttribute('aria-hidden', 'false');
+  $('modal').querySelector('.sheet').scrollTop = 0;
+  $('mClose').focus();
+}
+function closeModal(restoreFocus) {
+  if (!modalId) return;
+  $('modal').classList.remove('on'); $('modal').setAttribute('aria-hidden', 'true');
+  lockScroll(false);
+  modalId = null;
+  if (restoreFocus !== false && lastFocus) lastFocus.focus({ preventScroll: true });
+}
+$('mClose').addEventListener('click', () => closeModal());
+$('tt').addEventListener('click', e => { const b = e.target.closest('[data-more]'); if (b) openModal(b.dataset.more, b); });
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (!modalId) return;
+  if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeModal(); return; }
+  if (e.key === 'Tab') {                       // 팝업 안에서만 포커스 이동
+    const f = [...$('modal').querySelectorAll('button')];
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+$('mConsult').addEventListener('click', () => {
+  const id = modalId;
+  closeModal(false);
+  $('cClass').value = id;
+  updatePreview();
+  setTimeout(() => {
+    $('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => ($('cGrade').value ? $('cMemo') : $('cGrade')).focus({ preventScroll: true }), 600);
+  }, 30);
+});
+
+renderTabs(); renderCards(); renderWish(); updatePreview();
+}
+</script>
 </body>
 </html>
